@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Открытка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+	--bg: #e9e3d8;
+	--card: #fbf7ef;
+	--ink: #2b2620;
+	--muted: #776d60;
+	--line: #d9cfbf;
+	--accent: #9c3b2a;
+	--accent-ink: #fff8f0;
+	--shadow: 0 1px 2px rgba(60, 40, 20, .08), 0 18px 40px -12px rgba(60, 40, 20, .28);
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #1b1916;
+		--card: #27241f;
+		--ink: #efe7da;
+		--muted: #a69a89;
+		--line: #3d3830;
+		--accent: #d0674f;
+		--accent-ink: #1b1916;
+		--shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 18px 40px -12px rgba(0, 0, 0, .7);
+	}
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+	min-height: 100vh;
+	background: var(--bg);
+	color: var(--ink);
+	font: 16px/1.55 Manrope, system-ui, sans-serif;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 32px 16px;
+}
+.card {
+	position: relative;
+	width: 100%;
+	max-width: 560px;
+	background: var(--card);
+	border-radius: 6px;
+	box-shadow: var(--shadow);
+	padding: 48px 40px 40px;
+	text-align: center;
+	overflow: hidden;
+}
+.staff {
+	position: absolute;
+	left: 0; right: 0; top: 22px;
+	height: 26px;
+	background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 6px);
+	opacity: .9;
+}
+.stamp {
+	position: absolute;
+	top: 14px; right: 16px;
+	width: 46px; height: 54px;
+	border: 2px dashed var(--accent);
+	border-radius: 3px;
+	display: grid;
+	place-items: center;
+	color: var(--accent);
+	font: 600 30px/1 "Cormorant Garamond", serif;
+	background: var(--card);
+	transform: rotate(4deg);
+}
+h1 {
+	font: 600 clamp(30px, 7vw, 42px)/1.1 "Cormorant Garamond", Georgia, serif;
+	margin: 40px 0 14px;
+	letter-spacing: .01em;
+}
+.from { margin: 0 auto 18px; max-width: 420px; font: italic 500 21px/1.35 "Cormorant Garamond", Georgia, serif; }
+.from span { display: block; margin-top: 6px; font-size: 17px; color: var(--accent); }
+.lead { margin: 0 auto 22px; max-width: 420px; color: var(--muted); }
+.can { list-style: none; margin: 0 auto 30px; padding: 18px 0 0; max-width: 460px; border-top: 1px solid var(--line);
+	display: grid; grid-template-columns: 1fr 1fr; gap: 12px 22px; text-align: left; font-size: 14px; line-height: 1.4; }
+.can li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; }
+.can b { display: block; font-weight: 600; }
+.can span { color: var(--muted); }
+.can i { font-style: normal; color: var(--accent); font: 600 18px/1.1 "Cormorant Garamond", serif; text-align: center; }
+.guide .say { list-style: none; padding: 0; margin: 0 0 8px; }
+.guide .say li { margin: 0 0 8px; padding: 8px 12px; background: var(--bg); border-radius: 10px; }
+.guide .say q { font-weight: 600; quotes: "«" "»"; }
+.guide .say span { color: var(--muted); }
+button, .btn {
+	font: 600 17px/1 Manrope, system-ui, sans-serif;
+	border: 0;
+	border-radius: 999px;
+	padding: 16px 40px;
+	background: var(--accent);
+	color: var(--accent-ink);
+	cursor: pointer;
+	transition: transform .15s ease, filter .15s ease;
+}
+button:hover { filter: brightness(1.07); transform: translateY(-1px); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sub { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+.steps {
+	width: 100%;
+	max-width: 560px;
+	margin: 28px 0 0;
+	padding: 0 8px;
+	color: var(--ink);
+	font-size: 15px;
+}
+.steps ol { margin: 0; padding-left: 22px; }
+.steps li { margin: 0 0 10px; }
+.steps li::marker { color: var(--accent); font-weight: 600; }
+.steps .foot { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
+.gate form { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+input {
+	width: 100%;
+	max-width: 280px;
+	font: 500 17px/1.2 Manrope, system-ui, sans-serif;
+	text-align: center;
+	padding: 13px 16px;
+	border-radius: 999px;
+	border: 1px solid var(--line);
+	background: var(--bg);
+	color: var(--ink);
+}
+.err { min-height: 1.4em; margin: 0; font-size: 14px; color: var(--accent); }
+.hidden { display: none !important; }
+a { color: var(--accent); text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; }
+.more { margin: 22px 0 0; text-align: center; }
+.more a { display: inline-block; padding: 11px 22px; border: 1.5px solid var(--accent); border-radius: 999px; }
+.more a:hover { text-decoration: none; background: var(--card); }
+.guide { text-align: left; padding-top: 28px; }
+.guide .back { margin: 0 0 4px; font-size: 14px; }
+.guide h2 { font: 600 30px/1.15 "Cormorant Garamond", Georgia, serif; margin: 26px 0 6px; }
+.guide h3 { font-size: 15px; margin: 24px 0 6px; color: var(--accent); }
+.guide p, .guide li { font-size: 15px; margin: 0 0 8px; }
+.guide ol { margin: 0 0 8px; padding-left: 22px; }
+.guide .shot { display: block; width: 100%; height: auto; margin: 10px 0 14px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.guide .shot.narrow { max-width: 440px; }
+.guide .note { font-size: 13px; color: var(--muted); }
+code { font: 13px ui-monospace, monospace; background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+kbd {
+	font: 600 13px/1 Manrope, system-ui, sans-serif;
+	padding: 3px 7px;
+	border: 1px solid var(--line);
+	border-bottom-width: 2px;
+	border-radius: 5px;
+	background: var(--card);
+}
+.notwin { margin: 14px auto 0; max-width: 380px; font-size: 13px; color: var(--accent); }
+#present { text-align: left; }
+#present h1 { margin-right: 60px; }
+#present .from, #present .lead, #present .can, #present .notwin { margin-left: 0; margin-right: 0; max-width: none; }
+#present .from span { text-align: left; }
+#present #dl { display: block; margin: 0 auto; }
+#present .sub { text-align: center; }
+#present .notwin { text-align: center; }
+@media (max-width: 480px) { .card { padding: 44px 22px 32px; } .can { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<section class="card gate" id="gate">
+	<div class="staff" aria-hidden="true"></div>
+	<div class="stamp" aria-hidden="true">♫</div>
+	<h1>Тебе открытка</h1>
+	<form id="gateForm" autocomplete="off">
+		<input id="pw" type="password" placeholder="Пароль" aria-label="Пароль" autofocus>
+		<button type="submit" id="openBtn">Открыть</button>
+		<p class="err" id="err" role="alert"></p>
+	</form>
+</section>
+
+<section class="card hidden" id="present">
+	<div class="staff" aria-hidden="true"></div>
+	<div class="stamp" aria-hidden="true">♫</div>
+	<h1>Музыкальный агент</h1>
+	<p class="from">Ты давно делаешь музыку — пусть теперь рядом будет кто-то, кто поможет понять, почему она звучит так, и куда расти.<span>— Макс</span></p>
+	<p class="lead">ИИ-агент для Ableton Live. Говорит по-русски, помнит, что вы делали, и каждый раз предлагает следующий шаг.</p>
+	<ul class="can">
+		<li><i>♩</i><div><b>Разбирает твои треки</b><span>гармония, бас, ритм — на твоих нотах, без сухой теории</span></div></li>
+		<li><i>♪</i><div><b>Подсказывает в Live</b><span>что нажать в твоей версии; пример кладёт отдельным треком</span></div></li>
+		<li><i>♫</i><div><b>Учит играть руками</b><span>упражнения на MIDI-клавиатуре и разбор записи: где разошёлся</span></div></li>
+		<li><i>♬</i><div><b>Тренирует слух</b><span>интервалы и аккорды из твоего же трека</span></div></li>
+		<li><i>∿</i><div><b>Смотрит на звук</b><span>громкость, муть, бочка и бас, сравнение с референсом</span></div></li>
+		<li><i>↗</i><div><b>Растёт вместе с тобой</b><span>запоминает твои приёмы, учит новое по твоей просьбе</span></div></li>
+	</ul>
+	<button type="button" id="dl">Скопировать команду установки</button>
+	<p class="sub" id="sub">Для Windows 10 и 11</p>
+	<p class="notwin hidden" id="notwin">Открой эту страницу на компьютере с Windows — ставить нужно туда.</p>
+</section>
+
+<section class="steps hidden" id="steps">
+	<ol>
+		<li>Нажми кнопку выше, потом на клавиатуре <kbd>Win</kbd>+<kbd>R</kbd>.</li>
+		<li>В появившемся окошке — <kbd>Ctrl</kbd>+<kbd>V</kbd> и <kbd>Enter</kbd>. Откроется окно установки: подожди несколько минут, нажимать ничего не нужно.</li>
+		<li>На рабочем столе появится «Музыкальный агент». Открой и просто пиши ему.</li>
+	</ol>
+	<p class="foot">Если что-то не получилось — установщик положит путь к журналу в буфер обмена, пришли мне этот файл.</p>
+	<p class="more"><a href="#guide" id="toGuide">Как с ним работать и что попросить →</a></p>
+</section>
+
+<section class="card guide hidden" id="guide">
+	<p class="back"><a href="#" id="toPresent">← Назад</a></p>
+	<h2>Как с ним работать</h2>
+
+	<h3>Разговор</h3>
+	<p>Открой «Музыкальный агент» на рабочем столе и пиши обычными словами, как другу. <kbd>Enter</kbd> — отправить. В первый раз он сам заглянет в твои проекты и спросит, чего тебе хочется: доделать трек, научиться играть, разобраться в теории. Отвечай как есть — он подстроится.</p>
+	<p class="note">Служебные строки вроде «Смотрю проект…» он сворачивает. Подробности раскрываются по <kbd>Ctrl</kbd>+<kbd>O</kbd>.</p>
+
+	<h3>Что можно попросить</h3>
+	<ul class="say">
+		<li><q>Посмотри мои проекты</q> <span>— найдёт свежие и скажет, что заметил</span></li>
+		<li><q>Что у меня с гармонией в «…»?</q> <span>— разбор на твоих нотах</span></li>
+		<li><q>Сделай мне бас под этот трек</q> <span>— положит пример отдельным треком в Live</span></li>
+		<li><q>Хочу научиться играть аккорды этого трека</q> <span>— упражнение и разбор твоей записи</span></li>
+		<li><q>Давай потренируем слух</q> <span>— 5–10 коротких заданий в Live</span></li>
+		<li><q>Почему трек звучит мутно?</q> <span>— попросит экспорт в wav и посмотрит на звук</span></li>
+		<li><q>Как в Live сделать сайдчейн?</q> <span>— по шагам, в твоей версии</span></li>
+	</ul>
+
+	<h3>Как показать трек</h3>
+	<p>Проще всего сказать: «посмотри мои проекты». Он сам найдёт их в «Документах» и на рабочем столе.</p>
+	<p>Если проект лежит где-то ещё — перетащи файл <code>.als</code> мышкой прямо в окно агента: туда вставится путь к нему. Допиши «посмотри этот» и нажми <kbd>Enter</kbd>.</p>
+	<p class="note">Он читает сохранённый файл, поэтому сначала сохрани проект в Live: <kbd>Ctrl</kbd>+<kbd>S</kbd>.</p>
+
+	<h3>Связь с Live — по желанию</h3>
+	<p>Без неё агент видит сохранённые проекты. С ней — то, что открыто прямо сейчас, и может положить тебе пример: отдельный трек «Подсказка: …» с нотами. Твои треки он не трогает.</p>
+	<p>Включить один раз:</p>
+	<ol>
+		<li>В Live открой меню <b>Options → Settings…</b> (или <kbd>Ctrl</kbd>+<kbd>,</kbd>). В старых версиях пункт называется <b>Preferences…</b>
+			<img class="shot narrow" src="img/bridge_1_options.webp" width="440" height="790" alt="Меню Options, внизу пункт Settings…" loading="lazy"></li>
+		<li>Слева выбери вкладку <b>Tempo &amp; MIDI</b>. В Live 11 она называется <b>Link, Tempo &amp; MIDI</b>, в Live 10 — <b>Link MIDI</b>.</li>
+		<li>В блоке <b>MIDI</b>, в колонке <b>Control Surface</b>, нажми на первую строку с <b>None</b> и выбери <b>MentorBridge</b>. Input и Output не трогай — пусть остаются <b>None</b>. Окно можно закрыть, всё сохранится само.
+			<img class="shot" src="img/bridge_2_settings.webp" width="709" height="420" alt="Вкладка Tempo &amp; MIDI: в Control Surface выбран MentorBridge" loading="lazy"></li>
+	</ol>
+	<p class="note">Нет MentorBridge в списке (например, Live поставлен позже агента) — закрой Live, запусти ярлык «Обновить агента» и открой Live снова.</p>
+
+	<h3>Если ему чего-то не хватает</h3>
+	<p>Попроси прямо: «научись…», «хочу, чтобы ты умел…». Что-то он запомнит сам — свои приёмы и упражнения для тебя он складывает в отдельную папку. Простую новую функцию может дописать себе сам, но только если ты попросишь. А если задача большая — он предложит отправить заявку мне: покажет тебе текст и отправит только после твоего «да». Я получу её и добавлю в следующее обновление.</p>
+
+	<h3>Если что-то не так</h3>
+	<p>Когда выйдет новая версия, агент сам скажет — тогда ярлык «Обновить агента» или просто попроси его обновиться. Если что-то сломалось, спроси его «что в журнале?» или пришли мне файл журнала.</p>
+</section>
+
+<script>
+const SEALED = {"iter":600000,"boxes":[{"s":"FbakHqlWZfp8M3WEel0qOA==","i":"MtMSdU3T9iW5XsOH","c":"0yqqxHf80w2f/9KHPc8+pcZR+liLuon8Nxr2E5cKW1JC8PaN6/XHsSVTZC3UrA7G4wEKCkngfTmEpfOxKr3Kw/CGsEE2SNgGM+/6a9FF8DlzThoX1MUrdDnrDGmhb+RhRbTZ7qB4szrTbCaD3zIXTV8XrQdxbgheUbCnWslb0FITj0sTP9V7Qb4a+QUCck8dOOfFKz9PRApdMkYtdlOUdAJhiaosSTTvV8KrlXwlPjs/WZ4TJyXAxq0QD2n3y7MS1QtLuetJfcL/m8H9nC5nSzpDO95sjSHhthlOPemkiMYdl/zDijYmOe+1"}]};
+const $ = (id) => document.getElementById(id);
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+let payload = null;
+
+async function tryOpen(pw) {
+	const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw.normalize("NFC")), "PBKDF2", false, ["deriveKey"]);
+	for (const b of SEALED.boxes) {
+		const k = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: unb64(b.s), iterations: SEALED.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+		try {
+			return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(b.i) }, k, unb64(b.c)));
+		} catch (_) { /* другой пароль */ }
+	}
+	return null;
+}
+
+$("gateForm").addEventListener("submit", async (e) => {
+	e.preventDefault();
+	const pw = $("pw").value.trim();
+	if (!pw) return;
+	$("err").textContent = "";
+	$("openBtn").disabled = true;
+	$("openBtn").textContent = "…";
+	payload = await tryOpen(pw);
+	$("openBtn").disabled = false;
+	$("openBtn").textContent = "Открыть";
+	if (!payload) { $("err").textContent = "Не тот пароль"; $("pw").select(); return; }
+	$("gate").classList.add("hidden");
+	$("present").classList.remove("hidden");
+	$("steps").classList.remove("hidden");
+	if (!/Windows/i.test(navigator.userAgent)) $("notwin").classList.remove("hidden");
+});
+
+function show(guide) {
+	$("present").classList.toggle("hidden", guide);
+	$("steps").classList.toggle("hidden", guide);
+	$("guide").classList.toggle("hidden", !guide);
+	window.scrollTo(0, 0);
+}
+$("toGuide").addEventListener("click", (e) => { e.preventDefault(); show(true); });
+$("toPresent").addEventListener("click", (e) => { e.preventDefault(); show(false); });
+
+function copyFallback(text) {
+	const t = document.createElement("textarea");
+	t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+	document.body.appendChild(t); t.select();
+	let ok = false;
+	try { ok = document.execCommand("copy"); } catch (_) { }
+	t.remove();
+	return ok;
+}
+
+$("dl").addEventListener("click", async () => {
+	let ok = false;
+	try { await navigator.clipboard.writeText(payload); ok = true; } catch (_) { ok = copyFallback(payload); }
+	$("dl").textContent = ok ? "Скопировано ✓" : "Не вышло — нажми ещё раз";
+	$("sub").textContent = ok ? "Теперь Win+R, Ctrl+V и Enter" : "Для Windows 10 и 11";
+	setTimeout(() => { $("dl").textContent = "Скопировать команду установки"; }, 4000);
+});
+</script>
+</body>
+</html>
